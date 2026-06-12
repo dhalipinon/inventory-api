@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Runtime data (persisted JSON store — regenerate with `npm run seed`)
+data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python (in case of tooling)
+__pycache__/

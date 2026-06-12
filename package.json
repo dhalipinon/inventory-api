@@ -1,0 +1,17 @@
+{
+  "name": "inventory-api",
+  "version": "1.0.0",
+  "description": "Product Inventory REST API for a small retail business, with a responsive management dashboard.",
+  "main": "app/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app/server.js",
+    "seed": "node app/seed.js"
+  },
+  "keywords": ["rest", "api", "inventory", "express", "json"],
+  "author": "Sadik Ahmed Pinon",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
