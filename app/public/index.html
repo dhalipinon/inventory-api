@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stockroom — Inventory Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Command rail -->
+    <aside class="rail">
+      <div class="rail__brand">
+        <div class="rail__mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="rail__name">
+          <strong>Stockroom</strong>
+          <small>Inventory control</small>
+        </div>
+      </div>
+
+      <nav class="rail__nav" aria-label="Filter products">
+        <button class="rail__link is-active" data-filter="all">
+          <span>All products</span><em data-count="all">0</em>
+        </button>
+        <button class="rail__link" data-filter="low">
+          <span>Low stock</span><em data-count="low" class="is-warn">0</em>
+        </button>
+        <div class="rail__divider"></div>
+        <button class="rail__link" data-filter="Electronics"><span>Electronics</span><em data-count="Electronics">0</em></button>
+        <button class="rail__link" data-filter="Clothing"><span>Clothing</span><em data-count="Clothing">0</em></button>
+        <button class="rail__link" data-filter="Food"><span>Food</span><em data-count="Food">0</em></button>
+        <button class="rail__link" data-filter="Homeware"><span>Homeware</span><em data-count="Homeware">0</em></button>
+      </nav>
+
+      <button class="rail__add" id="addProductBtn">
+        <span aria-hidden="true">+</span> New product
+      </button>
+    </aside>
+
+    <!-- Working canvas -->
+    <main class="canvas">
+      <header class="canvas__head">
+        <div>
+          <p class="canvas__eyebrow" id="viewLabel">All products</p>
+          <h1 class="canvas__title" id="viewCount">Loading inventory…</h1>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="search__icon">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3-3" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search name or category…" autocomplete="off" />
+        </div>
+      </header>
+
+      <!-- Stat strip -->
+      <section class="stats" aria-label="Inventory summary">
+        <div class="stat">
+          <span class="stat__label">Catalogue value</span>
+          <span class="stat__value" id="statValue">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Units in stock</span>
+          <span class="stat__value" id="statUnits">—</span>
+        </div>
+        <div class="stat stat--warn" id="statLowWrap">
+          <span class="stat__label">Need restock</span>
+          <span class="stat__value" id="statLow">—</span>
+        </div>
+      </section>
+
+      <!-- Product grid -->
+      <section id="grid" class="grid" aria-live="polite"></section>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty__art" aria-hidden="true"></div>
+        <h2 id="emptyTitle">No products yet</h2>
+        <p id="emptyBody">Add your first product to start tracking stock.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Drawer: add / edit product -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer__scrim" data-close></div>
+    <form class="drawer__panel" id="productForm" novalidate>
+      <header class="drawer__head">
+        <h2 id="drawerTitle">New product</h2>
+        <button type="button" class="drawer__x" data-close aria-label="Close">&times;</button>
+      </header>
+
+      <div class="field">
+        <label for="f-name">Product name</label>
+        <input id="f-name" name="name" type="text" placeholder="Wireless Keyboard" />
+        <small class="field__err" data-err="name"></small>
+      </div>
+
+      <div class="field">
+        <label for="f-category">Category</label>
+        <input id="f-category" name="category" type="text" list="cat-list" placeholder="Electronics" />
+        <datalist id="cat-list">
+          <option value="Electronics"></option>
+          <option value="Clothing"></option>
+          <option value="Food"></option>
+          <option value="Homeware"></option>
+        </datalist>
+        <small class="field__err" data-err="category"></small>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-price">Price (AUD)</label>
+          <input id="f-price" name="price" type="number" step="0.01" min="0" placeholder="49.99" />
+          <small class="field__err" data-err="price"></small>
+        </div>
+        <div class="field">
+          <label for="f-stock">Stock quantity</label>
+          <input id="f-stock" name="stock" type="number" step="1" min="0" placeholder="120" />
+          <small class="field__err" data-err="stock"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-description">Description <span class="field__opt">optional</span></label>
+        <textarea id="f-description" name="description" rows="3" placeholder="Compact Bluetooth keyboard with backlight"></textarea>
+      </div>
+
+      <footer class="drawer__foot">
+        <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn--solid" id="saveBtn">Save product</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
