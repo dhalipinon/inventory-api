@@ -43,4 +43,34 @@ router.post('/', (req, res) => {
   return res.status(201).json(product);
 });
 
+// PUT /api/products/:id — update or 404
+router.put('/:id', (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: 'invalid product id' });
+  }
+  if (!db.findById(id)) {
+    return res.status(404).json({ error: 'product not found' });
+  }
+  const result = validateProduct(req.body);
+  if (!result.valid) {
+    return res.status(400).json({ error: result.error });
+  }
+  const updated = db.update(id, result.value);
+  return res.status(200).json(updated);
+});
+
+// DELETE /api/products/:id — delete or 404
+router.delete('/:id', (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: 'invalid product id' });
+  }
+  const deleted = db.remove(id);
+  if (!deleted) {
+    return res.status(404).json({ error: 'product not found' });
+  }
+  return res.status(200).json({ message: 'product deleted successfully' });
+});
+
 module.exports = router;
