@@ -6,6 +6,7 @@
 
 const express = require('express');
 const db = require('./database');
+const { validateProduct } = require('./validation');
 
 const router = express.Router();
 
@@ -30,6 +31,16 @@ router.get('/:id', (req, res) => {
     return res.status(404).json({ error: 'product not found' });
   }
   return res.status(200).json(product);
+});
+
+// POST /api/products — create after validation
+router.post('/', (req, res) => {
+  const result = validateProduct(req.body);
+  if (!result.valid) {
+    return res.status(400).json({ error: result.error });
+  }
+  const product = db.insert(result.value);
+  return res.status(201).json(product);
 });
 
 module.exports = router;
