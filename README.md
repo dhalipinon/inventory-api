@@ -56,7 +56,7 @@ inventory-api/
 
 ```bash
 # 1. Clone and enter the project
-git clone <your-repo-url>
+git clone https://github.com/dhalipinon/inventory-api.git
 cd inventory-api
 
 # 2. Install dependencies (Express only)
